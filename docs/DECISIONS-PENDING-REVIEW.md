@@ -76,7 +76,9 @@ get a single error and no info. That is fail-closed but may be noisy; real files
   (Windows x64 first: the owner's shop PC is assumed Windows; question below).
 - Development: `gcodeProveout.server.path` or `uv run gcode-proveout-server`.
 
-Question for the owner: which OS runs VS Code at the shop and at home?
+**Answered 2026-12-13: Windows and Linux.** Milestone 6 builds a Windows x64 and a Linux
+x64 server binary (PyInstaller cannot cross-compile; the Windows build needs a Windows
+machine or CI runner).
 
 ## D8. Arc extents
 
@@ -115,6 +117,10 @@ editors. Alternatives: a webview panel, hover text. Tree view is native and work
 narrow window.
 
 ## D12. Implied-decimal warnings on CAM output
+
+**Answered 2026-12-13 by the owner: S is exempt.** Manual 5.25 and 9.1.81 (PDF checked)
+support it; ledger `s.integer_rpm`. F still warns (Setting 77, 9.1.47). R, Q and other
+letters outside the 162 list still warn: the manual does not say how they read.
 
 The `implied-decimal` rule follows ncmacro's `word.implied_decimal`: a nonzero literal
 without a decimal point on a non-integer address (X, Y, Z, F, S, ...) warns. On the owner's

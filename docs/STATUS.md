@@ -40,6 +40,13 @@ Checks: 172 Python tests (corpus included, NCMACRO_CORPUS or sibling clone with
 - `client`: grammar, language `haas-ngc` for `.nc`, commands with modal confirmation,
   Explorer view "G-code Program Info".
 
+## 2026-12-13 (later): owner's answers
+
+- D7: Windows and Linux. D12: S exempt from `implied-decimal` (manual 5.25, 9.1.81,
+  PDF checked; ledger `s.integer_rpm`, assumed until the owner promotes it). Finding for
+  ncmacro: its `word.implied_decimal` still makes `S1200` a tool error; the same citations
+  apply there.
+
 ## Found in other repositories
 
 - cnc-macro-test `main`: commit `7ff4381` dropped the end of `docs/design.md` (section 13

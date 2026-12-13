@@ -17,7 +17,9 @@ from ncmacro.source import NcSyntaxError
 
 from gcode_proveout.labels import is_macro_call, references
 
-AXIS_LIKE_EXEMPT = frozenset("NO")
+AXIS_LIKE_EXEMPT = frozenset("NOS")
+"""N and O are not values; S is whole RPM (manual 5.25; not in Setting 162, 9.1.81).
+Ledger `s.integer_rpm` (assumed)."""
 
 
 @dataclass(frozen=True, slots=True)

@@ -97,3 +97,14 @@ def test_legacy_and_ngc_numbers_in_the_map_are_accepted() -> None:
 
 def test_hash_zero_is_the_empty_value_not_an_undefined_variable() -> None:
     assert _rules("O1000\nIF [#1 EQ #0] GOTO10\nN10 M30\n") == []
+
+
+def test_s_without_decimal_point_is_rpm_so_not_flagged() -> None:
+    # Setting 162 lists X Y Z A B C E I J K U W, not S; Snnnn is nnnn RPM (manual 9.1.81,
+    # 5.25; PDF checked 2026-12-13). Ledger s.integer_rpm.
+    assert _rules("O1000\nM03 S1200\nM30\n") == []
+
+
+def test_f_without_decimal_point_is_still_flagged() -> None:
+    # F follows Setting 77 (9.1.47), not 162: on the owner's machine F10 = F0.0010.
+    assert ("implied-decimal", 2) in _rules("O1000\nG01 X1. F10\nM30\n")
