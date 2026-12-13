@@ -41,7 +41,103 @@
         "scopeName": "source.gcode.haas",
         "path": "./syntaxes/haas-ngc.tmLanguage.json"
       }
-    ]
+    ],
+    "commands": [
+      {
+        "command": "gcodeProveout.renumberExisting",
+        "title": "Renumber N labels",
+        "category": "G-code Proveout"
+      },
+      {
+        "command": "gcodeProveout.numberAll",
+        "title": "Number every block",
+        "category": "G-code Proveout"
+      },
+      {
+        "command": "gcodeProveout.removeUnusedLabels",
+        "title": "Remove unused N labels",
+        "category": "G-code Proveout"
+      },
+      {
+        "command": "gcodeProveout.removeWhitespace",
+        "title": "Remove whitespace",
+        "category": "G-code Proveout"
+      },
+      {
+        "command": "gcodeProveout.removeWhitespaceAndBlankLines",
+        "title": "Remove whitespace and blank lines",
+        "category": "G-code Proveout"
+      },
+      {
+        "command": "gcodeProveout.refreshInfo",
+        "title": "Refresh program info",
+        "category": "G-code Proveout"
+      },
+      {
+        "command": "gcodeProveout.revealLine",
+        "title": "Go to line",
+        "category": "G-code Proveout"
+      }
+    ],
+    "menus": {
+      "commandPalette": [
+        {
+          "command": "gcodeProveout.renumberExisting",
+          "when": "editorLangId == haas-ngc"
+        },
+        {
+          "command": "gcodeProveout.numberAll",
+          "when": "editorLangId == haas-ngc"
+        },
+        {
+          "command": "gcodeProveout.removeUnusedLabels",
+          "when": "editorLangId == haas-ngc"
+        },
+        {
+          "command": "gcodeProveout.removeWhitespace",
+          "when": "editorLangId == haas-ngc"
+        },
+        {
+          "command": "gcodeProveout.removeWhitespaceAndBlankLines",
+          "when": "editorLangId == haas-ngc"
+        },
+        {
+          "command": "gcodeProveout.revealLine",
+          "when": "false"
+        }
+      ]
+    },
+    "views": {
+      "explorer": [
+        {
+          "id": "gcodeProveout.info",
+          "name": "G-code Program Info",
+          "when": "resourceLangId == haas-ngc"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "G-code Proveout",
+      "properties": {
+        "gcodeProveout.server.path": {
+          "type": "string",
+          "default": "",
+          "description": "Path to the gcode-proveout language server. Empty: use the development checkout (uv run)."
+        },
+        "gcodeProveout.renumber.start": {
+          "type": "integer",
+          "default": 10,
+          "minimum": 0,
+          "description": "First N number when renumbering."
+        },
+        "gcodeProveout.renumber.step": {
+          "type": "integer",
+          "default": 10,
+          "minimum": 1,
+          "description": "Step between N numbers when renumbering."
+        }
+      }
+    }
   },
   "scripts": {
     "build": "esbuild src/extension.ts --bundle --platform=node --format=cjs --external:vscode --outfile=out/extension.cjs",

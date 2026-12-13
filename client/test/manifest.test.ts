@@ -17,3 +17,19 @@ describe("package.json", () => {
     expect(types.split(".").slice(0, 2)).toEqual(engine.split(".").slice(0, 2));
   });
 });
+
+describe("contributions", () => {
+  const source = readFileSync(new URL("../src/extension.ts", import.meta.url), "utf8");
+  const registered = [...source.matchAll(/registerCommand\("([^"]+)"/g)].map((m) => m[1]);
+  const full = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8")) as {
+    contributes: { commands: { command: string }[]; languages: { extensions: string[] }[] };
+  };
+
+  it("every registered command is contributed, and only those", () => {
+    expect(new Set(full.contributes.commands.map((c) => c.command))).toEqual(new Set(registered));
+  });
+
+  it("claims .nc files only (D3)", () => {
+    expect(full.contributes.languages.flatMap((l) => l.extensions)).toEqual([".nc"]);
+  });
+});
