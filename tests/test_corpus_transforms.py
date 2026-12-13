@@ -6,7 +6,7 @@ from hypothesis import strategies as st
 from ncmacro.lexer import TokenKind, tokenize
 from ncmacro.profile import load_profile
 
-from gcode_proveout.transforms import remove_whitespace
+from gcode_proveout.transforms import Refused, Renumbered, remove_whitespace, renumber
 
 from .corpus import REFS, CorpusFile, corpus_files
 
@@ -44,3 +44,17 @@ def test_whitespace_removal_ignores_how_the_input_was_spaced(data: st.DataObject
         (t.ws if t.kind is TokenKind.EOF else data.draw(blanks)) + t.text for t in tokens
     )
     assert remove_whitespace(respaced, PROFILE) == remove_whitespace(corpus.text, PROFILE)
+
+
+@pytest.mark.parametrize("corpus", PARSING, ids=lambda f: f.id)
+def test_renumbering_is_proven_or_refused_and_stable(corpus: CorpusFile) -> None:
+    first = renumber(corpus.text, PROFILE, start=1000, step=5)
+    if isinstance(first, Refused):
+        assert first.reason.endswith("no edit made")
+        return
+    second = renumber(first.text, PROFILE, start=1000, step=5)
+    assert isinstance(second, Renumbered)
+    assert second.text == first.text
+    back = renumber(first.text, PROFILE, start=10, step=10)
+    assert isinstance(back, Renumbered)
+    assert back.text == renumber(corpus.text, PROFILE).text  # type: ignore[union-attr]
