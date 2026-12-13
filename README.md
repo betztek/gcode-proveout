@@ -5,7 +5,22 @@ diagnostics, a program info view (tools used, commanded extents per axis) and G-
 transforms (renumber N words, remove whitespace). The checks come from
 [ncmacro](https://github.com/betztek/cnc-macro-test).
 
-**Status: early (milestone 0).** See `docs/STATUS.md` and `docs/design.md`.
+**Status: early, not yet reviewed or packaged.** See `docs/STATUS.md` and `docs/design.md`.
+
+## What the diagnostics check
+
+| Rule | What it means | Rests on |
+|---|---|---|
+| `syntax` | ncmacro cannot read the file (first error only) | ncmacro grammar |
+| `unknown-code` | G or M code the Haas profile does not define: not checked | profile |
+| `multiple-m` | two M codes in a block | verified on the owner's machine (alarm 339) |
+| `g65-implied-decimal` | `G65 ... X6` passes 0.0006 | verified, manual 6.44 |
+| `implied-decimal` | `X1`, `F50` without a decimal point | assumed; Settings 77 and 162 |
+| `goto-missing` | GOTO, M97 P, M99 P to an N not in the file | assumed |
+| `undefined-variable` | `#n` outside the Haas variable map | profile |
+
+Not checked, among much else: motion, feeds and speeds, tool lengths, work offsets, travel
+limits, what a macro does when it runs.
 
 ## The extension does not replace a prove-out
 

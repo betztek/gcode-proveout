@@ -39,12 +39,13 @@ cannot see.
   10/10 leaves room for hand edits.
 - Mode `existing` is the default **(chosen)**: only lines that already carry N are
   renumbered, references in the file are rewritten. Modes `all` (number every statement
-  line) and `remove` (drop unreferenced N) are separate commands.
+  line) and `remove` are separate commands. `remove` keeps referenced labels instead of
+  refusing **(chosen, changed while building)**: it is just as safe and lets a CAM file
+  lose its noise numbers while macro labels stay.
 - The owner's macros use N numbers as meaningful labels (N900 alarm blocks, N1xx steps).
   Renumbering them is legal but destroys that convention, so the command shows a
   confirmation with the mapping count before applying. **(chosen)**
-- Refuse when the file has `M99 P` and looks like a subprogram (contains `M99` without P
-  as a return, or has no `M30`), because an `M99 P` in a subprogram may jump to the
+- Refuse when the file has `M99 P` and no `M30` (it may be a subprogram), because an `M99 P` in a subprogram may jump to the
   caller's N (manual 8.1.42, example; assumed). **(chosen)** Alternative: allow with a
   warning.
 - Cross-file references (another program's `M99 P` targeting this file): cannot be seen;
@@ -106,3 +107,32 @@ editor is not running the program.
 Tree view in the Explorer side bar **(chosen)**, refreshed on save and on switching
 editors. Alternatives: a webview panel, hover text. Tree view is native and works on a
 narrow window.
+
+## D12. Implied-decimal warnings on CAM output
+
+The `implied-decimal` rule follows ncmacro's `word.implied_decimal`: a nonzero literal
+without a decimal point on a non-integer address (X, Y, Z, F, S, ...) warns. On the owner's
+machine (Setting 162 Off) `X1` is 0.0001" (0.0025 mm), so the rule matters. It also fires on
+`S1200` and `F50`, common in CAM output. Options: keep it for every non-integer address
+**(chosen: follows the ledger)**, or exempt S. Exempting S needs a manual section on how
+Setting 162 treats S.
+
+## D13. M06 known by number
+
+The ncmacro profile gives M06 no role, and its rule is "act by role, never by number". The
+tools view uses M06 by number (ledger `tool.t_m06`, assumed) **(chosen)** and the finding is
+recorded in cnc-macro-test STATUS: a `tool_change` role there would remove it.
+
+## D14. No extension-host tests in this environment
+
+VS Code cannot be downloaded here (host not on the network allowlist), so
+`@vscode/test-electron` cannot run. The client is split so its logic is pure and
+unit-tested; `extension.ts` is glue, untested until it runs on a machine with VS Code.
+**(chosen)** Question: try it on the shop or home PC (`F5` from `client/`), or add a CI job
+with VS Code later?
+
+## D15. Info view refresh
+
+On save and on switching editors, not on every keystroke **(chosen)**: the program info is a
+deliberate look, and stale-while-typing is visible because the view refreshes on save.
+Diagnostics do update on every change.

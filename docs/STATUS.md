@@ -4,38 +4,56 @@ Last updated: 2026-12-13
 
 ## Milestone
 
-**0 - scaffold: done, awaiting the owner's review** (with the decisions in
-`DECISIONS-PENDING-REVIEW.md`). Work continues on milestone 1 in the owner's absence, on
-branch `claude/project-thread-2sj2g7`; nothing is on `main`.
+**Milestones 0-5 built in one session, none reviewed yet.** The owner was away; per the
+project's autonomy rule, work went on and every open question is in
+`DECISIONS-PENDING-REVIEW.md` (D1-D15). Branch `claude/project-thread-2sj2g7`; nothing is
+on `main`. Stop here: milestone 6 (packaging) waits for the owner's review of 0-5.
 
 | # | Milestone | State |
 |---|---|---|
 | 0 | Scaffold | done, not reviewed |
-| 1 | Transforms | not started |
-| 2 | Diagnostics | not started |
-| 3 | Program info | not started |
-| 4 | Language server | not started |
-| 5 | Client | not started |
+| 1 | Transforms | done, not reviewed |
+| 2 | Diagnostics | done, not reviewed |
+| 3 | Program info | done, not reviewed |
+| 4 | Language server | done, not reviewed |
+| 5 | Client | done, not reviewed; never run inside VS Code (D14) |
 | 6 | Packaging | not started |
 
-## 2026-12-13: scope recovered and scaffold
+Checks: 172 Python tests (corpus included, NCMACRO_CORPUS or sibling clone with
+`production` and `master` fetched), ruff, ruff format, mypy strict; client tsc, eslint,
+13 vitest tests, tmgrammar fixture. All green at the last commit.
 
-Sources for the scope: the owner's request (highlighting, lint reused from ncmacro, tools
-used, max travel per axis, renumbering and whitespace removal); cnc-macro-test
-`docs/design.md` sections 14-15 (as of commit `8f317b0`; see below), which say the
-extension runs ncmacro through a pygls language server frozen with PyInstaller.
+## What exists
 
-Found: cnc-macro-test `main` (`a4553aa`) has lost design sections 14 and 15. They were
-dropped by commit `7ff4381` (2026-12-01, "STATUS and design 13: fake stock..."); their last
-full text is in `8f317b0`. Reported to the owner; a restore is proposed on a side branch
-there.
+- `transforms`: remove whitespace (optionally blank lines); renumber existing N; number every
+  block; remove unreferenced N. Every edit re-parsed and compared with the original tree
+  (labels mapped); refusal otherwise. Corpus: all 16 parsing files transform; whitespace is
+  fuzzed by respacing; renumbering is stable and reversible; number-all then remove equals
+  remove.
+- `lint`: syntax, unknown-code, multiple-m (verified), g65-implied-decimal (verified),
+  implied-decimal (assumed), goto-missing (assumed), undefined-variable. The corpus lints
+  clean except head O0001/O0002 (the known nested parenthesis).
+- `info`: tools (M06 with T, comment, H/D) and commanded extents per frame and axis, with
+  gaps for everything not resolved. On the owner's macros it is mostly gaps (variables);
+  running them through the ncmacro interpreter is the later route.
+- `server`: pygls 3 over stdio; diagnostics, two commands, `gcodeProveout/programInfo`.
+- `client`: grammar, language `haas-ngc` for `.nc`, commands with modal confirmation,
+  Explorer view "G-code Program Info".
 
-Toolchain: Python 3.13, uv, pygls 3.0.0, lsprotocol 2025.0.0, ncmacro by git commit.
-Client: Node 22, TypeScript 6.0 (typescript-eslint does not support 7 yet), VS Code API
-1.91 (minimum for vscode-languageclient 12), esbuild, vitest. VS Code itself cannot be
-downloaded here (host not allowed), so no extension-host integration tests in this
-environment; the client is kept thin for that reason.
+## Found in other repositories
+
+- cnc-macro-test `main`: commit `7ff4381` dropped the end of `docs/design.md` (section 13
+  rows, sections 14 and 15). Restored verbatim on cnc-macro-test branch
+  `claude/project-thread-2sj2g7`, with three findings in its STATUS (M06 has no role,
+  duplicate N blocks all editor diagnostics, `G 00` parses). Needs the owner's yes to merge.
+- A G65 block's `M` is an argument: an early renumber draft would have rewritten
+  `G65 P10 M99.`'s program number. Caught by a test before commit.
 
 ## Next step
 
-Milestone 1: renumber and whitespace transforms, test-first, equivalence on the corpus.
+1. Owner reviews D1-D15 and milestones 0-5; tries the extension with `F5` from `client/`
+   (needs uv and the cnc-macro-test git access) or waits for milestone 6.
+2. Milestone 6: PyInstaller server binary (OS per D7), `.vsix`, install notes.
+3. Candidates after that: arc extents (D8, manual 7.1.3 checked against the PDF), running a
+   macro through the ncmacro interpreter for resolved extents, workspace scan for
+   cross-file N references (D4).

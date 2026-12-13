@@ -1,6 +1,6 @@
 # Design
 
-Draft 2026-12-13, not yet approved by the owner. Open choices are in
+Draft 2026-12-13, not yet approved by the owner. As built through milestone 5 the same day. Open choices are in
 `DECISIONS-PENDING-REVIEW.md` (D-numbers below refer to it).
 
 ## 1. What the extension does
@@ -82,10 +82,10 @@ with the behavior's status, for example `[verified: manual 6.44]` or `[assumed]`
 | `g65-implied-decimal` - literal without a decimal point on a scaled G65 letter, nonzero | warning: "passes as 0.0001" | `g65.implied_decimal` (verified) |
 | `implied-decimal` - literal without a decimal point on a non-integer address in a block, nonzero | warning | `word.implied_decimal` (assumed; Settings 77, 162) |
 | `goto-missing` - GOTO, M97 P, M99 P to an N number that is not in the file | error | `goto.missing` (assumed) |
-| `duplicate-n` - the same N number twice | warning | `goto.search_order` (assumed) |
 | `undefined-variable` - a literal `#n` outside the profile's variable table | warning | profile variable map |
 
-"No diagnostics" is never reported as a pass. Rules are listed in the README with what each
+A duplicate N number is already a load error in ncmacro (ledger `goto.search_order`), so it
+shows as `syntax`. "No diagnostics" is never reported as a pass. Rules are listed in the README with what each
 does not check.
 
 ## 6. Transforms
@@ -104,17 +104,22 @@ programs (hypothesis).
 lines that already carry N, in file order, and rewrites the references in the same file:
 `GOTOn`, `IF [...] GOTOn`, `M97 Pn`, `M99 Pn` (manual 6.93, 8.1.40, 8.1.42). Refused when:
 - any computed reference (`GOTO#1`, `GOTO[...]`, `M97 P#1`, `M99 P#1`) is present;
-- a referenced N number is duplicated or missing;
+- an N number is duplicated (ncmacro refuses the file anyway) or a referenced one is
+  missing;
 - a new number exceeds the N limit (D5);
-- the file has an `M99 P` and is a subprogram (an `M99 P` in a subprogram may target the
-  caller's N numbers; manual 8.1.42 example), see D4.
+- the file has an `M99 P` and no M code with role `end` (M30): it may be a subprogram, and
+  an `M99 P` there may target the caller's N numbers (manual 8.1.42 example), see D4.
+
+M words in a `G65` block are arguments (`G65 P10 M99.` passes #13), so they never make a P
+word a label reference.
 
 Every run warns that other programs (an `M99 P` in a subprogram, setup sheets, a program
 restart note) may name this file's N numbers; the command cannot see them.
 
 Mode `all` numbers every line that has a statement (not the O line, `%`, blank or
-comment-only lines). Mode `remove` deletes N words that nothing references and refuses if
-any is referenced.
+comment-only lines). Mode `remove` deletes the N words nothing in the file references and
+keeps the referenced ones; it refuses when a computed target exists (it could name any
+label).
 
 **Remove whitespace.** Removes spaces and tabs between tokens, never inside comments, and
 trailing whitespace. Option to also remove blank lines. Relies on `lex.no_space_keywords`
