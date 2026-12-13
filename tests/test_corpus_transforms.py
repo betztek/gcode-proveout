@@ -6,7 +6,14 @@ from hypothesis import strategies as st
 from ncmacro.lexer import TokenKind, tokenize
 from ncmacro.profile import load_profile
 
-from gcode_proveout.transforms import Refused, Renumbered, remove_whitespace, renumber
+from gcode_proveout.transforms import (
+    Refused,
+    Renumbered,
+    number_all,
+    remove_labels,
+    remove_whitespace,
+    renumber,
+)
 
 from .corpus import REFS, CorpusFile, corpus_files
 
@@ -58,3 +65,21 @@ def test_renumbering_is_proven_or_refused_and_stable(corpus: CorpusFile) -> None
     back = renumber(first.text, PROFILE, start=10, step=10)
     assert isinstance(back, Renumbered)
     assert back.text == renumber(corpus.text, PROFILE).text  # type: ignore[union-attr]
+
+
+@pytest.mark.parametrize("corpus", PARSING, ids=lambda f: f.id)
+def test_numbering_every_line_then_removing_unused_labels_is_a_round_trip(
+    corpus: CorpusFile,
+) -> None:
+    numbered = number_all(corpus.text, PROFILE, start=1, step=1)
+    removed = remove_labels(corpus.text, PROFILE)
+    if isinstance(numbered, Refused) or isinstance(removed, Refused):
+        assert isinstance(numbered, Refused)
+        assert isinstance(removed, Refused)
+        return
+    again = remove_labels(numbered.text, PROFILE)
+    assert isinstance(again, Renumbered)
+    first, second = renumber(again.text, PROFILE), renumber(removed.text, PROFILE)
+    assert isinstance(first, Renumbered)
+    assert isinstance(second, Renumbered)
+    assert first.text == second.text
