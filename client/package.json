@@ -21,14 +21,35 @@
   ],
   "main": "./out/extension.cjs",
   "activationEvents": [],
-  "contributes": {},
+  "contributes": {
+    "languages": [
+      {
+        "id": "haas-ngc",
+        "aliases": [
+          "Haas NGC G-code",
+          "haas-ngc"
+        ],
+        "extensions": [
+          ".nc"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "haas-ngc",
+        "scopeName": "source.gcode.haas",
+        "path": "./syntaxes/haas-ngc.tmLanguage.json"
+      }
+    ]
+  },
   "scripts": {
     "build": "esbuild src/extension.ts --bundle --platform=node --format=cjs --external:vscode --outfile=out/extension.cjs",
     "typecheck": "tsc --noEmit",
     "lint": "eslint src test",
     "test": "vitest run",
     "test:grammar": "vscode-tmgrammar-test \"test/grammar/**/*.nc\"",
-    "check": "npm run typecheck && npm run lint && npm test"
+    "check": "npm run typecheck && npm run lint && npm test && npm run test:grammar"
   },
   "dependencies": {
     "vscode-languageclient": "~12.0.0"

@@ -1,0 +1,56 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "Haas NGC G-code",
+  "scopeName": "source.gcode.haas",
+  "comment": "Word lists must equal the ncmacro haas_ngc_mill profile (tests/test_grammar_matches_profile.py). A comment ends at the first ')', as the control reads it.",
+  "patterns": [
+    { "include": "#comment" },
+    { "include": "#stray-close" },
+    { "include": "#tape" },
+    { "include": "#program" },
+    { "include": "#label" },
+    { "include": "#block-delete" },
+    { "include": "#functions" },
+    { "include": "#keywords" },
+    { "include": "#operators" },
+    { "include": "#unknown-word" },
+    { "include": "#gcode" },
+    { "include": "#mcode" },
+    { "include": "#tool" },
+    { "include": "#variable" },
+    { "include": "#axis" },
+    { "include": "#address" },
+    { "include": "#number" },
+    { "include": "#arithmetic" },
+    { "include": "#brackets" },
+    { "include": "#lower-case" }
+  ],
+  "repository": {
+    "comment": { "name": "comment.block.gcode", "begin": "\\(", "end": "\\)" },
+    "stray-close": { "name": "invalid.illegal.gcode", "match": "\\)" },
+    "tape": { "match": "^\\s*(%)", "captures": { "1": { "name": "punctuation.definition.tape.gcode" } } },
+    "program": { "match": "^\\s*(O\\d+)", "captures": { "1": { "name": "entity.name.function.program.gcode" } } },
+    "label": {
+      "match": "^\\s*(?:(/)\\s*)?(N\\d+)",
+      "captures": {
+        "1": { "name": "punctuation.block-delete.gcode" },
+        "2": { "name": "entity.name.tag.label.gcode" }
+      }
+    },
+    "block-delete": { "match": "^\\s*(/)", "captures": { "1": { "name": "punctuation.block-delete.gcode" } } },
+    "functions": { "name": "support.function.gcode", "match": "(?:ROUND|ACOS|ASIN|ATAN|SQRT|ABS|COS|FIX|SIN|TAN)(?=\\s*\\[)" },
+    "keywords": { "name": "keyword.control.macro.gcode", "match": "(?:WHILE|GOTO|THEN|END|DO|IF|WH)" },
+    "operators": { "name": "keyword.operator.word.gcode", "match": "(?:AND|MOD|XOR|EQ|GE|GT|LE|LT|NE|OR)" },
+    "unknown-word": { "name": "invalid.illegal.gcode", "match": "[A-Z]{2,}" },
+    "gcode": { "name": "keyword.other.gcode.g", "match": "G\\d+(?:\\.\\d+)?" },
+    "mcode": { "name": "keyword.other.gcode.m", "match": "M\\d+" },
+    "tool": { "name": "support.type.tool.gcode", "match": "T\\d+" },
+    "variable": { "name": "variable.other.macro.gcode", "match": "#(?:\\d+)?" },
+    "axis": { "name": "variable.parameter.axis.gcode", "match": "[XYZABC]" },
+    "address": { "name": "variable.parameter.address.gcode", "match": "[A-Z]" },
+    "number": { "name": "constant.numeric.gcode", "match": "(?:\\d+\\.?\\d*|\\.\\d+)" },
+    "arithmetic": { "name": "keyword.operator.arithmetic.gcode", "match": "[-+*/=]" },
+    "brackets": { "name": "punctuation.section.brackets.gcode", "match": "[\\[\\]]" },
+    "lower-case": { "name": "invalid.illegal.gcode", "match": "[a-z]+|;" }
+  }
+}
