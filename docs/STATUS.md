@@ -43,9 +43,13 @@ Checks: 172 Python tests (corpus included, NCMACRO_CORPUS or sibling clone with
 ## Found in other repositories
 
 - cnc-macro-test `main`: commit `7ff4381` dropped the end of `docs/design.md` (section 13
-  rows, sections 14 and 15). Restored verbatim on cnc-macro-test branch
-  `claude/project-thread-2sj2g7`, with three findings in its STATUS (M06 has no role,
-  duplicate N blocks all editor diagnostics, `G 00` parses). Needs the owner's yes to merge.
+  rows, sections 14 and 15). Branch `claude/project-thread-herijn` (PR #8) already restores
+  them; my duplicate restore (PR #9) was closed. Its branch here,
+  `claude/project-thread-2sj2g7` in cnc-macro-test, is superseded apart from three findings
+  for ncmacro: M06 has no profile role; a duplicate N blocks all editor diagnostics (no
+  recovery); `G 00` with a space parses, which the ledger does not cover.
+- ncmacro milestone 6 (`ncmacro.modal`) is on PR #8, unmerged: the extents scanner here
+  should move onto it once merged (D9).
 - A G65 block's `M` is an argument: an early renumber draft would have rewritten
   `G65 P10 M99.`'s program number. Caught by a test before commit.
 

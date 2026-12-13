@@ -87,7 +87,13 @@ checked against the PDF.
 
 ## D9. Extents scanner here vs. ncmacro's modal core
 
-ncmacro milestone 6 (not started) builds the modal core. Options:
+Update 2026-12-13, found after building: ncmacro milestone 6 *is* under way on
+cnc-macro-test branch `claude/project-thread-herijn` (draft PR #8, stacked on #7, not
+merged): `ncmacro.modal` (core, tracker, commands, unknown) and safety invariants. Once it is
+on `main`, the scanner here should be replaced by it (bump the ncmacro pin), which also gets
+G-code groups from the profile instead of the list in `info.py`.
+
+Original options:
 
 - A **(chosen)**: a small static scanner in this repository that understands only G00,
   G01, G02, G03, G17, G90, G91, G53, G54-G59, G154, and marks everything else unknown.
