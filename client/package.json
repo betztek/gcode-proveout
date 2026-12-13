@@ -1,0 +1,47 @@
+{
+  "name": "gcode-proveout",
+  "displayName": "G-code Proveout (Haas NGC)",
+  "description": "Haas NGC mill G-code and macro highlighting, lint, program info and safe transforms. Does not replace a prove-out.",
+  "version": "0.0.1",
+  "publisher": "betztek",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/betztek/gcode-proveout"
+  },
+  "engines": {
+    "vscode": "^1.91.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Linters",
+    "Formatters"
+  ],
+  "main": "./out/extension.cjs",
+  "activationEvents": [],
+  "contributes": {},
+  "scripts": {
+    "build": "esbuild src/extension.ts --bundle --platform=node --format=cjs --external:vscode --outfile=out/extension.cjs",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src test",
+    "test": "vitest run",
+    "test:grammar": "vscode-tmgrammar-test \"test/grammar/**/*.nc\"",
+    "check": "npm run typecheck && npm run lint && npm test"
+  },
+  "dependencies": {
+    "vscode-languageclient": "~12.0.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.0",
+    "@types/node": "^22.0.0",
+    "@types/vscode": "~1.91.0",
+    "esbuild": "^0.28.0",
+    "eslint": "^10.0.0",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.75.0",
+    "vitest": "^5.1.0",
+    "vscode-tmgrammar-test": "^0.1.3"
+  }
+}
