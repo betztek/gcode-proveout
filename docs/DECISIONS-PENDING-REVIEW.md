@@ -119,8 +119,12 @@ narrow window.
 ## D12. Implied-decimal warnings on CAM output
 
 **Answered 2026-12-13 by the owner: S is exempt.** Manual 5.25 and 9.1.81 (PDF checked)
-support it; ledger `s.integer_rpm`. F still warns (Setting 77, 9.1.47). R, Q and other
-letters outside the 162 list still warn: the manual does not say how they read.
+support it; ledger `s.integer_rpm`. F still warns (Setting 77, 9.1.47). 2026-12-14, owner asked whether R, Q etc. are always
+ten-thousandths: the PDF search found Setting 162's list (X Y Z A B C E I J K U W, 9.1.81),
+Setting 77 for F (9.1.47), G04 P10 = 10 ms vs P10. = 10 s (7.1.4 note) and the G65 table
+(6.44, arguments only). Nothing for R, Q or other block words. Messages now say which case
+applies; R and Q keep warning as "not covered". A one-line MDI test would settle R (machine
+test candidate).
 
 The `implied-decimal` rule follows ncmacro's `word.implied_decimal`: a nonzero literal
 without a decimal point on a non-integer address (X, Y, Z, F, S, ...) warns. On the owner's

@@ -108,3 +108,25 @@ def test_s_without_decimal_point_is_rpm_so_not_flagged() -> None:
 def test_f_without_decimal_point_is_still_flagged() -> None:
     # F follows Setting 77 (9.1.47), not 162: on the owner's machine F10 = F0.0010.
     assert ("implied-decimal", 2) in _rules("O1000\nG01 X1. F10\nM30\n")
+
+
+def _implied(text: str) -> str:
+    return _one(text, "implied-decimal").message
+
+
+def test_setting_162_letters_say_what_they_read_as_with_162_off() -> None:
+    message = _implied("O1000\nG01 X10 F5.\nM30\n")
+    assert "X10 = X0.0010 with Setting 162 Off" in message
+    assert "manual 9.1.81" in message
+
+
+def test_f_names_setting_77() -> None:
+    message = _implied("O1000\nG01 X1. F10\nM30\n")
+    assert "Setting 77" in message
+    assert "9.1.47" in message
+
+
+def test_letters_outside_both_settings_say_the_manual_does_not_cover_them() -> None:
+    message = _implied("O1000\nG81 Z-.5 R1 F5.\nM30\n")
+    assert "R1" in message
+    assert "not covered" in message

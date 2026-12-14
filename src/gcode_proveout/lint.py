@@ -70,6 +70,25 @@ def _literal(word: Word) -> tuple[Number, bool] | None:
     return (operand, negative) if isinstance(operand, Number) else None
 
 
+SETTING_162_LETTERS = frozenset("XYZABCEIJKUW")
+"""Letters Setting 162 governs (manual 9.1.81, PDF checked 2026-12-13)."""
+
+
+def _implied_meaning(letter: str, written: str, literal: Number, negative: bool) -> str:
+    if letter in SETTING_162_LETTERS:
+        value = int(literal.text) * 0.0001
+        sign = "-" if negative else ""
+        return (
+            f"{written} = {letter}{sign}{value:.4f} with Setting 162 Off, {letter}{sign}"
+            f"{int(literal.text)}. with it On (manual 9.1.81)"
+        )
+    if letter == "F":
+        return "its feed depends on Setting 77 Scale Integer F (manual 9.1.47)"
+    return (
+        "the manual's settings (162, 77) do not cover this letter, so how it reads is not covered"
+    )
+
+
 def _diag(rule: str, severity: str, word: Word | VarRef, message: str) -> Diagnostic:
     span = word.span
     return Diagnostic(rule, severity, span.line, span.col, span.end_col, message)
@@ -119,12 +138,14 @@ def _block_rules(block: Block, profile: DialectProfile, ledger: Ledger) -> Itera
             and word.letter not in profile.syntax.integer_addresses
             and word.letter not in AXIS_LIKE_EXEMPT
         ):
+            written = f"{word.letter}{'-' if negative else ''}{literal.text}"
             yield _diag(
                 "implied-decimal",
                 "warning",
                 word,
-                f"{word.letter}{literal.text} has no decimal point; its value depends on "
-                "Settings 77 and 162 (manual 9.1.47, 9.1.81) "
+                f"{written} has no decimal point; "
+                + _implied_meaning(word.letter, written, literal, negative)
+                + " "
                 + _status(ledger, "word.implied_decimal"),
             )
     for extra in m_words[1:]:
