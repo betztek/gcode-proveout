@@ -79,6 +79,10 @@ export async function activate(context: vscode.ExtensionContext): Promise<void> 
     process.platform,
     existsSync,
   );
+  if ("error" in server) {
+    void vscode.window.showErrorMessage(server.error);
+    return;
+  }
   const serverOptions: ServerOptions = { command: server.command, args: server.args };
   const clientOptions: LanguageClientOptions = { documentSelector: [{ language: LANGUAGE }] };
   client = new LanguageClient("gcodeProveout", "G-code Proveout", serverOptions, clientOptions);

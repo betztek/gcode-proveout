@@ -26,9 +26,15 @@ describe("serverCommand", () => {
   });
 
   it("falls back to uv in the extension's development checkout", () => {
-    expect(serverCommand("", "/repo/client", "linux", none)).toEqual({
+    expect(serverCommand("", "/repo/client", "linux", (p) => p === "/repo/pyproject.toml")).toEqual({
       command: "uv",
       args: ["run", "--project", "/repo", "gcode-proveout-server"],
+    });
+  });
+
+  it("says the server is missing when installed without one and not in a checkout", () => {
+    expect(serverCommand("", "/home/me/.vscode/extensions/betztek.gcode-proveout", "linux", none)).toEqual({
+      error: expect.stringContaining("server not found") as unknown,
     });
   });
 });

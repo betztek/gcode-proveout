@@ -3,6 +3,7 @@
 import { dirname } from "node:path";
 
 export interface ServerCommand { command: string; args: string[] }
+export interface ServerMissing { error: string }
 
 export const SERVER_NAME = "gcode-proveout-server";
 
@@ -17,7 +18,7 @@ export function serverCommand(
   extensionPath: string,
   platform: string,
   exists: (path: string) => boolean,
-): ServerCommand {
+): ServerCommand | ServerMissing {
   if (configuredPath) {
     return { command: configuredPath, args: [] };
   }
@@ -26,5 +27,13 @@ export function serverCommand(
     return { command: bundled, args: [] };
   }
   // Development: the extension runs from client/ inside the repository checkout.
-  return { command: "uv", args: ["run", "--project", dirname(extensionPath), SERVER_NAME] };
+  const checkout = dirname(extensionPath);
+  if (exists(`${checkout}/pyproject.toml`)) {
+    return { command: "uv", args: ["run", "--project", checkout, SERVER_NAME] };
+  }
+  return {
+    error:
+      `G-code Proveout: language server not found (looked for ${bundled}). ` +
+      "Install the .vsix built for this platform, or set gcodeProveout.server.path.",
+  };
 }
