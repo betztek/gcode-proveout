@@ -9,3 +9,5 @@ dist/
 node_modules/
 client/out/
 *.vsix
+packaging/build/
+client/server/

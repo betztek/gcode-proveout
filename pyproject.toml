@@ -20,14 +20,22 @@ gcode-proveout-server = "gcode_proveout.server:main"
 ncmacro = { git = "https://github.com/betztek/cnc-macro-test", rev = "a4553aa3129f962906b4ee20f47747738de4fb08" }
 
 [dependency-groups]
-dev = ["pytest>=8", "hypothesis>=6", "mypy>=1.13", "ruff>=0.8", "pytest-asyncio>=1"]
+dev = [
+    "pytest>=8",
+    "hypothesis>=6",
+    "mypy>=1.13",
+    "ruff>=0.8",
+    "pytest-asyncio>=1",
+    "pyinstaller>=6",
+]
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/gcode_proveout"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-addopts = "-ra --strict-markers --strict-config"
+addopts = "-ra --strict-markers --strict-config -m 'not packaging'"
+markers = ["packaging: slow PyInstaller build of the server; run with -m packaging"]
 xfail_strict = true
 asyncio_default_fixture_loop_scope = "function"
 
@@ -41,4 +49,4 @@ select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF", "PT"]
 
 [tool.mypy]
 strict = true
-files = ["src", "tests"]
+files = ["src", "tests", "packaging"]
