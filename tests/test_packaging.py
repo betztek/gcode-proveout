@@ -10,6 +10,7 @@ from __future__ import annotations
 import json
 import subprocess
 import sys
+import threading
 from pathlib import Path
 from typing import IO, Any
 
@@ -61,8 +62,10 @@ def test_the_frozen_server_answers_initialize_and_publishes_diagnostics(
     assert binary.is_file()
 
     server = subprocess.Popen(
-        [str(binary)], stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE
+        [str(binary)], stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL
     )
+    watchdog = threading.Timer(120, server.kill)  # a hung server fails the test, not the run
+    watchdog.start()
     assert server.stdin is not None
     assert server.stdout is not None
     try:
@@ -83,12 +86,18 @@ def test_the_frozen_server_answers_initialize_and_publishes_diagnostics(
             server.stdout, lambda m: m.get("method") == "textDocument/publishDiagnostics"
         )
         assert published["params"]["uri"] == uri
-        assert published["params"]["diagnostics"], "a syntax error must be reported"
+        codes = [d.get("code") for d in published["params"]["diagnostics"]]
+        assert codes == ["syntax"]
+        _send(server.stdin, {"jsonrpc": "2.0", "id": 3, "method": "gcodeProveout/programInfo",
+                             "params": {"uri": uri}})  # fmt: skip
+        info = _until(server.stdout, lambda m: m.get("id") == 3)
+        assert "Not a safety check" in info["result"]["scope"]
         _send(server.stdin, {"jsonrpc": "2.0", "id": 2, "method": "shutdown"})
         _until(server.stdout, lambda m: m.get("id") == 2)
         _send(server.stdin, {"jsonrpc": "2.0", "method": "exit"})
         assert server.wait(timeout=20) == 0
     finally:
+        watchdog.cancel()
         if server.poll() is None:
             server.kill()
             server.wait()

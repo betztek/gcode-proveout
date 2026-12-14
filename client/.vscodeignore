@@ -10,3 +10,4 @@ vitest.config.ts
 package-lock.json
 .vscode/**
 *.vsix
+scripts/**

@@ -146,8 +146,8 @@
     "test": "vitest run",
     "test:grammar": "vscode-tmgrammar-test \"test/grammar/**/*.nc\"",
     "check": "npm run typecheck && npm run lint && npm run build && npm test && npm run test:grammar",
-    "package:linux": "npm run build && vsce package --no-dependencies --target linux-x64",
-    "package:windows": "npm run build && vsce package --no-dependencies --target win32-x64"
+    "package:linux": "node scripts/require-server.mjs linux && npm run build && vsce package --no-dependencies --target linux-x64",
+    "package:windows": "node scripts/require-server.mjs win32 && npm run build && vsce package --no-dependencies --target win32-x64"
   },
   "dependencies": {
     "vscode-languageclient": "~12.0.0"
