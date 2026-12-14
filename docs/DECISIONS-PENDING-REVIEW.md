@@ -175,3 +175,6 @@ The `.vsix` stores the Linux server with mode 755 (checked with `unzip -Z`). Whe
 keeps that mode when it installs a `.vsix` is **assumed**, not tested here (D14). If it does
 not, the server fails to start with a permission error; the fix is a `chmod` in the client
 before starting it. To check on the first install on Linux.
+Related: the one-file binary unpacks itself to the temp folder on every start; a Linux
+machine with `/tmp` mounted `noexec` would fail. Folder mode (`--onedir`) avoids both
+issues at the cost of many files in the `.vsix`. Kept one-file until a machine shows a need.
