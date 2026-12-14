@@ -59,6 +59,14 @@ Checks: 172 Python tests (corpus included, NCMACRO_CORPUS or sibling clone with
 
 ## Owner's to-do
 
+- **Review PR #2 (milestone 6)**: decisions A-C in its description (D16-D18 here).
+- **Windows build**: on a Windows PC with uv, Node.js and Git (and read access to
+  cnc-macro-test): `uv sync --locked`, `uv run python packaging/build_server.py --dist
+  client/server`, `npm --prefix client ci`, `npm --prefix client run package:windows`. Or
+  allow a CI runner: that needs a repository secret with a token for cnc-macro-test
+  (Settings > Secrets and variables > Actions), an owner item.
+- **First install on Linux**: check that the server starts (D18, executable bit).
+
 - **Machine test: R and Q without a decimal point in a block** (`behavior-ledger.md`,
   "Machine tests wanted"). The conformance trip does not cover it: `R1`/`Q1` appear only as
   G65 arguments there. Until tested, lint warns on `R1`/`Q1` as "not covered".
