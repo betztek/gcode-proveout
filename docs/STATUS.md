@@ -1,6 +1,6 @@
 # Status
 
-Last updated: 2026-12-13
+Last updated: 2026-12-14
 
 ## Milestone
 
@@ -46,6 +46,12 @@ Checks: 172 Python tests (corpus included, NCMACRO_CORPUS or sibling clone with
   PDF checked; ledger `s.integer_rpm`, assumed until the owner promotes it). Finding for
   ncmacro: its `word.implied_decimal` still makes `S1200` a tool error; the same citations
   apply there.
+
+## Owner's to-do
+
+- **Machine test: R and Q without a decimal point in a block** (`behavior-ledger.md`,
+  "Machine tests wanted"). The conformance trip does not cover it: `R1`/`Q1` appear only as
+  G65 arguments there. Until tested, lint warns on `R1`/`Q1` as "not covered".
 
 ## Found in other repositories
 
