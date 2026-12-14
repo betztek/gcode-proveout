@@ -152,3 +152,26 @@ with VS Code later?
 On save and on switching editors, not on every keystroke **(chosen)**: the program info is a
 deliberate look, and stale-while-typing is visible because the view refreshes on save.
 Diagnostics do update on every change.
+
+## D16. One .vsix per platform (claude, 2026-12-14, unreviewed)
+
+Milestone 6. Options: one `.vsix` holding both binaries (about 27 MB), or a platform-specific
+`.vsix` per target (`vsce --target linux-x64` / `win32-x64`) with the server at
+`server/gcode-proveout-server[.exe]` **(chosen)**: half the size, and VS Code refuses a
+`.vsix` built for another platform instead of starting a server that cannot run. Lookup
+order in the client: `gcodeProveout.server.path`, then the bundled server, then the uv
+development checkout. Undo: `bundledServerPath` in `client/src/serverCommand.ts`.
+
+## D17. README and LICENSE copied into client/ (claude, 2026-12-14, unreviewed)
+
+vsce packages the README and LICENSE of the extension folder (`client/`). Options: copy
+them at package time (a build step that can be skipped), symlinks (break on Windows
+checkouts), or committed copies kept equal to the repository's by a test **(chosen)**.
+Edit the root files and copy them over; `npm run check` fails until they match.
+
+## D18. Linux server executable bit (claude, 2026-12-14, unreviewed)
+
+The `.vsix` stores the Linux server with mode 755 (checked with `unzip -Z`). Whether VS Code
+keeps that mode when it installs a `.vsix` is **assumed**, not tested here (D14). If it does
+not, the server fails to start with a permission error; the fix is a `chmod` in the client
+before starting it. To check on the first install on Linux.

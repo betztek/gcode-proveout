@@ -1,6 +1,6 @@
 # Status
 
-Last updated: 2026-12-14
+Last updated: 2026-12-14 (overnight sprint)
 
 ## Milestone
 
@@ -16,7 +16,7 @@ owner says otherwise. Next: milestone 6 (packaging), on the owner's go.
 | 3 | Program info | done, merged 2026-12-14 |
 | 4 | Language server | done, merged 2026-12-14 |
 | 5 | Client | done, merged 2026-12-14; never run inside VS Code (D14) |
-| 6 | Packaging | not started |
+| 6 | Packaging | built 2026-12-14 on PR #2 (Linux binary and `.vsix`); Windows binary needs a Windows machine; not signed off |
 
 Checks: 172 Python tests (corpus included, NCMACRO_CORPUS or sibling clone with
 `production` and `master` fetched), ruff, ruff format, mypy strict; client tsc, eslint,
@@ -38,6 +38,17 @@ Checks: 172 Python tests (corpus included, NCMACRO_CORPUS or sibling clone with
 - `server`: pygls 3 over stdio; diagnostics, two commands, `gcodeProveout/programInfo`.
 - `client`: grammar, language `haas-ngc` for `.nc`, commands with modal confirmation,
   Explorer view "G-code Program Info".
+
+## 2026-12-14: milestone 6 (overnight sprint, PR #2)
+
+- `packaging/build_server.py`: PyInstaller one-file server (13.1 MB on Linux).
+  `uv run pytest -m packaging` builds it and talks LSP to it over stdio (initialize,
+  diagnostics, shutdown).
+- Client: bundled server lookup (D16); `.vscodeignore`; `npm --prefix client run
+  package:linux` / `package:windows`; `test/vsix.test.ts` lists what vsce ships.
+- README: install notes. D16-D18 new in the decisions file.
+- A Linux x64 `.vsix` was built and inspected (`unzip -Z`); never installed in VS Code
+  (D14). The Windows `.vsix` is not built: no Windows machine or CI runner here.
 
 ## 2026-12-13 (later): owner's answers
 
