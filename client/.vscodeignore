@@ -1,0 +1,13 @@
+# Everything not needed at run time stays out of the .vsix (tested in test/vsix.test.ts).
+src/**
+test/**
+node_modules/**
+out/**/*.map
+**/*.ts
+tsconfig.json
+eslint.config.mjs
+vitest.config.ts
+package-lock.json
+.vscode/**
+*.vsix
+scripts/**

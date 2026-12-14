@@ -36,8 +36,11 @@ client/                      |-- lint        (diagnostics)
   imports the package; it is not reimplemented). Pure modules take source text and a
   `DialectProfile` and return plain data; only `server.py` imports pygls. Tests run the
   pure modules directly and the server through pygls's in-process client.
-- Server lookup (D7): setting `gcodeProveout.server.path`; otherwise a frozen binary
-  shipped in the extension (milestone 6); in development, `uv run gcode-proveout-server`.
+- Server lookup (D7, D16): setting `gcodeProveout.server.path`; otherwise the frozen binary
+  shipped in the platform's `.vsix` at `server/gcode-proveout-server[.exe]`; otherwise, in
+  development, `uv run gcode-proveout-server`. The binary is built by
+  `packaging/build_server.py` (PyInstaller one-file, on the platform it is for) and tested
+  over stdio by `uv run pytest -m packaging`.
 - Language id `haas-ngc` for `.nc` files (D3); other extensions through VS Code's
   `files.associations`.
 

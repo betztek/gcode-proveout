@@ -5,7 +5,7 @@ diagnostics, a program info view (tools used, commanded extents per axis) and G-
 transforms (renumber N words, remove whitespace). The checks come from
 [ncmacro](https://github.com/betztek/cnc-macro-test).
 
-**Status: early, not yet reviewed or packaged.** See `docs/STATUS.md` and `docs/design.md`.
+**Status: early, not yet reviewed.** See `docs/STATUS.md` and `docs/design.md`.
 
 ## What the diagnostics check
 
@@ -33,6 +33,26 @@ block, rapid override down, hand on feed hold.
 
 Transforms refuse to edit when they cannot prove the edited program means the same as the
 original, but they see one file only. Another program can refer to this file's N numbers.
+
+## Install
+
+The extension ships as one `.vsix` file per platform, with the language server inside: no
+Python needed. In VS Code: Extensions view, `...` menu, **Install from VSIX...**, pick the
+file. Or from a terminal: `code --install-extension gcode-proveout-linux-x64-0.0.1.vsix`.
+Open any `.nc` file; the language shows as Haas NGC G-code in the status bar.
+
+Building the `.vsix` (on the platform it is for; PyInstaller cannot cross-compile):
+
+```
+uv sync --locked
+uv run python packaging/build_server.py --dist client/server
+npm --prefix client ci
+npm --prefix client run package:linux      # or package:windows, on Windows
+```
+
+On Windows the same commands work in PowerShell with uv, Node.js and Git installed; the
+server comes out as `client/server/gcode-proveout-server.exe`. To use a server built
+elsewhere, set `gcodeProveout.server.path`.
 
 ## Development
 
