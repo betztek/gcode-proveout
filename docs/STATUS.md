@@ -4,19 +4,18 @@ Last updated: 2026-12-14
 
 ## Milestone
 
-**Milestones 0-5 built in one session, none reviewed yet.** The owner was away; per the
-project's autonomy rule, work went on and every open question is in
-`DECISIONS-PENDING-REVIEW.md` (D1-D15). Branch `claude/project-thread-2sj2g7`; nothing is
-on `main`. Stop here: milestone 6 (packaging) waits for the owner's review of 0-5.
+**Milestones 0-5 merged to `main` 2026-12-14 at the owner's request (PR #1).** D7 and D12
+are answered; the other decisions in `DECISIONS-PENDING-REVIEW.md` stay open until the
+owner says otherwise. Next: milestone 6 (packaging), on the owner's go.
 
 | # | Milestone | State |
 |---|---|---|
-| 0 | Scaffold | done, not reviewed |
-| 1 | Transforms | done, not reviewed |
-| 2 | Diagnostics | done, not reviewed |
-| 3 | Program info | done, not reviewed |
-| 4 | Language server | done, not reviewed |
-| 5 | Client | done, not reviewed; never run inside VS Code (D14) |
+| 0 | Scaffold | done, merged 2026-12-14 |
+| 1 | Transforms | done, merged 2026-12-14 |
+| 2 | Diagnostics | done, merged 2026-12-14 |
+| 3 | Program info | done, merged 2026-12-14 |
+| 4 | Language server | done, merged 2026-12-14 |
+| 5 | Client | done, merged 2026-12-14; never run inside VS Code (D14) |
 | 6 | Packaging | not started |
 
 Checks: 172 Python tests (corpus included, NCMACRO_CORPUS or sibling clone with
