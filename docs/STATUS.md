@@ -86,9 +86,8 @@ Checks: 172 Python tests (corpus included, NCMACRO_CORPUS or sibling clone with
 
 ## Next step
 
-1. Owner reviews D1-D15 and milestones 0-5; tries the extension with `F5` from `client/`
-   (needs uv and the cnc-macro-test git access) or waits for milestone 6.
-2. Milestone 6: PyInstaller server binary (OS per D7), `.vsix`, install notes.
-3. Candidates after that: arc extents (D8, manual 7.1.3 checked against the PDF), running a
-   macro through the ncmacro interpreter for resolved extents, workspace scan for
-   cross-file N references (D4).
+1. Owner reviews PR #2 (milestone 6) and D1-D18; builds the Windows `.vsix` (Owner's to-do).
+2. After sign-off: arc extents (D8, manual 7.1.3 checked against the PDF), extents through
+   `ncmacro.modal` once cnc-macro-test PR 8/12 merge (D9; PR 12 adds a per-line trace and an
+   M06 `tool_change` role, which answers D13), workspace scan for cross-file N references (D4).
+3. Bump the ncmacro pin when PR 12 lands: `S1200` is then whole RPM there too (`s.integer_rpm`).
