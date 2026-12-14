@@ -122,7 +122,7 @@
         "gcodeProveout.server.path": {
           "type": "string",
           "default": "",
-          "description": "Path to the gcode-proveout language server. Empty: use the development checkout (uv run)."
+          "description": "Path to the gcode-proveout language server. Empty: use the server bundled in the extension, or else the development checkout (uv run)."
         },
         "gcodeProveout.renumber.start": {
           "type": "integer",

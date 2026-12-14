@@ -1,5 +1,6 @@
 // VS Code glue: starts the server, registers commands and the info view (design 2).
 // Kept thin on purpose; the logic is in the server and in the pure client modules.
+import { existsSync } from "node:fs";
 import * as vscode from "vscode";
 import { LanguageClient, type LanguageClientOptions, type ServerOptions } from "vscode-languageclient/node";
 import { infoTree, type InfoNode, type ProgramInfo } from "./infoTree.js";
@@ -72,7 +73,12 @@ async function runTransform(title: string, command: string, options: Record<stri
 
 export async function activate(context: vscode.ExtensionContext): Promise<void> {
   const config = vscode.workspace.getConfiguration("gcodeProveout");
-  const server = serverCommand(config.get<string>("server.path", ""), context.extensionPath);
+  const server = serverCommand(
+    config.get<string>("server.path", ""),
+    context.extensionPath,
+    process.platform,
+    existsSync,
+  );
   const serverOptions: ServerOptions = { command: server.command, args: server.args };
   const clientOptions: LanguageClientOptions = { documentSelector: [{ language: LANGUAGE }] };
   client = new LanguageClient("gcodeProveout", "G-code Proveout", serverOptions, clientOptions);
