@@ -1,0 +1,44 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "gcode-proveout"
+version = "0.0.1"
+description = "Language server behind the gcode-proveout VS Code extension: Haas NGC diagnostics, program info and semantics-preserving G-code transforms, built on ncmacro."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+dependencies = ["ncmacro", "pygls>=2,<4"]
+
+[project.scripts]
+gcode-proveout-server = "gcode_proveout.server:main"
+
+[tool.uv.sources]
+# Pinned to a reviewed commit of cnc-macro-test main. Bump deliberately (docs/design.md 3).
+ncmacro = { git = "https://github.com/betztek/cnc-macro-test", rev = "a4553aa3129f962906b4ee20f47747738de4fb08" }
+
+[dependency-groups]
+dev = ["pytest>=8", "hypothesis>=6", "mypy>=1.13", "ruff>=0.8", "pytest-asyncio>=1"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/gcode_proveout"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers --strict-config"
+xfail_strict = true
+asyncio_default_fixture_loop_scope = "function"
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests"]
+extend-exclude = ["client"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF", "PT"]
+
+[tool.mypy]
+strict = true
+files = ["src", "tests"]

@@ -1,0 +1,164 @@
+{
+  "name": "gcode-proveout",
+  "displayName": "G-code Proveout (Haas NGC)",
+  "description": "Haas NGC mill G-code and macro highlighting, lint, program info and safe transforms. Does not replace a prove-out.",
+  "version": "0.0.1",
+  "publisher": "betztek",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/betztek/gcode-proveout"
+  },
+  "engines": {
+    "vscode": "^1.91.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Linters",
+    "Formatters"
+  ],
+  "main": "./out/extension.cjs",
+  "activationEvents": [],
+  "contributes": {
+    "languages": [
+      {
+        "id": "haas-ngc",
+        "aliases": [
+          "Haas NGC G-code",
+          "haas-ngc"
+        ],
+        "extensions": [
+          ".nc"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "haas-ngc",
+        "scopeName": "source.gcode.haas",
+        "path": "./syntaxes/haas-ngc.tmLanguage.json"
+      }
+    ],
+    "commands": [
+      {
+        "command": "gcodeProveout.renumberExisting",
+        "title": "Renumber N labels",
+        "category": "G-code Proveout"
+      },
+      {
+        "command": "gcodeProveout.numberAll",
+        "title": "Number every block",
+        "category": "G-code Proveout"
+      },
+      {
+        "command": "gcodeProveout.removeUnusedLabels",
+        "title": "Remove unused N labels",
+        "category": "G-code Proveout"
+      },
+      {
+        "command": "gcodeProveout.removeWhitespace",
+        "title": "Remove whitespace",
+        "category": "G-code Proveout"
+      },
+      {
+        "command": "gcodeProveout.removeWhitespaceAndBlankLines",
+        "title": "Remove whitespace and blank lines",
+        "category": "G-code Proveout"
+      },
+      {
+        "command": "gcodeProveout.refreshInfo",
+        "title": "Refresh program info",
+        "category": "G-code Proveout"
+      },
+      {
+        "command": "gcodeProveout.revealLine",
+        "title": "Go to line",
+        "category": "G-code Proveout"
+      }
+    ],
+    "menus": {
+      "commandPalette": [
+        {
+          "command": "gcodeProveout.renumberExisting",
+          "when": "editorLangId == haas-ngc"
+        },
+        {
+          "command": "gcodeProveout.numberAll",
+          "when": "editorLangId == haas-ngc"
+        },
+        {
+          "command": "gcodeProveout.removeUnusedLabels",
+          "when": "editorLangId == haas-ngc"
+        },
+        {
+          "command": "gcodeProveout.removeWhitespace",
+          "when": "editorLangId == haas-ngc"
+        },
+        {
+          "command": "gcodeProveout.removeWhitespaceAndBlankLines",
+          "when": "editorLangId == haas-ngc"
+        },
+        {
+          "command": "gcodeProveout.revealLine",
+          "when": "false"
+        }
+      ]
+    },
+    "views": {
+      "explorer": [
+        {
+          "id": "gcodeProveout.info",
+          "name": "G-code Program Info",
+          "when": "resourceLangId == haas-ngc"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "G-code Proveout",
+      "properties": {
+        "gcodeProveout.server.path": {
+          "type": "string",
+          "default": "",
+          "description": "Path to the gcode-proveout language server. Empty: use the development checkout (uv run)."
+        },
+        "gcodeProveout.renumber.start": {
+          "type": "integer",
+          "default": 10,
+          "minimum": 0,
+          "description": "First N number when renumbering."
+        },
+        "gcodeProveout.renumber.step": {
+          "type": "integer",
+          "default": 10,
+          "minimum": 1,
+          "description": "Step between N numbers when renumbering."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "esbuild src/extension.ts --bundle --platform=node --format=cjs --external:vscode --outfile=out/extension.cjs",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src test",
+    "test": "vitest run",
+    "test:grammar": "vscode-tmgrammar-test \"test/grammar/**/*.nc\"",
+    "check": "npm run typecheck && npm run lint && npm test && npm run test:grammar"
+  },
+  "dependencies": {
+    "vscode-languageclient": "~12.0.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.0",
+    "@types/node": "^22.0.0",
+    "@types/vscode": "~1.91.0",
+    "esbuild": "^0.28.0",
+    "eslint": "^10.0.0",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.75.0",
+    "vitest": "^5.1.0",
+    "vscode-tmgrammar-test": "^0.1.3"
+  }
+}
